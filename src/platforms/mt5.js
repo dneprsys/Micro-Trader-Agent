@@ -21,6 +21,11 @@ export class MT5Connector {
     }
   }
 
+  normalizeSymbol(pair = '') {
+    const symbol = String(pair).trim().toUpperCase();
+    return /^[A-Z]{3}\/[A-Z]{3}$/.test(symbol) ? symbol.replace('/', '') : symbol;
+  }
+
   /**
    * Подключиться к ZeroMQ bridge
    */
@@ -91,7 +96,7 @@ export class MT5Connector {
 
     const response = await this.sendCommand({
       action: 'get_candles',
-      symbol: pair,
+      symbol: this.normalizeSymbol(pair),
       timeframe: timeframe,
       count: count,
     });
@@ -109,7 +114,7 @@ export class MT5Connector {
 
     const response = await this.sendCommand({
       action: 'get_price',
-      symbol: pair,
+      symbol: this.normalizeSymbol(pair),
     });
 
     return response.price;
@@ -144,7 +149,7 @@ export class MT5Connector {
 
     const response = await this.sendCommand({
       action: 'open_order',
-      symbol: pair,
+      symbol: this.normalizeSymbol(pair),
       type: orderType,
       volume: volume,
       price: price,

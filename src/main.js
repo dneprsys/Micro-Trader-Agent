@@ -16,18 +16,22 @@ import TelegramNotifier from './utils/telegram.js';
 const log = createLogger('MainAgent');
 
 export function applyDefaultConfig() {
-  process.env.PLATFORM ||= 'binance';
+  process.env.PLATFORM ||= 'mt5';
   process.env.DRY_RUN ||= 'true';
   process.env.BALANCE ||= '75';
   process.env.LEVERAGE ||= '100';
   process.env.RISK_PER_TRADE ||= '0.01';
   process.env.MAX_DAILY_LOSS ||= '0.03';
   process.env.MAX_OPEN_TRADES ||= '3';
+  process.env.MIN_RISK_REWARD_RATIO ||= '2';
   process.env.STRATEGY ||= 'auto';
   process.env.AUTO_SELECT_PAIR ||= 'false';
+  process.env.OVERRIDE_PAIR ||= 'EUR/USD';
   process.env.HTF_TIMEFRAME ||= '1h';
   process.env.MTF_TIMEFRAME ||= '15m';
   process.env.LTF_TIMEFRAME ||= '5m';
+  process.env.BACKTEST_SYMBOL ||= 'EUR/USD';
+  process.env.BACKTEST_TIMEFRAME ||= '5m';
 }
 
 export class IntraydayMicroTrader {
@@ -35,7 +39,7 @@ export class IntraydayMicroTrader {
     this.platform = null;
     this.riskManager = null;
     this.pairSelector = null;
-    this.currentPair = process.env.OVERRIDE_PAIR || 'BTC/USDT';
+    this.currentPair = process.env.OVERRIDE_PAIR || 'EUR/USD';
     this.strategies = {
       emaCross: strategyEMACross,
       rsiDivergence: strategyRSIDivergence,

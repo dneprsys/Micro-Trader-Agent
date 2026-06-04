@@ -230,6 +230,14 @@ button:disabled {
   font-size: 14px;
 }
 
+.language-select {
+  width: 74px;
+  min-height: 64px;
+  border-color: #dfe3ea;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
 .primary {
   border-color: #1d4ed8;
   background: #2563eb;
@@ -587,6 +595,49 @@ select {
   grid-column: 1 / -1;
 }
 
+.info-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 0 0 16px;
+}
+
+.info-list div {
+  border-top: 1px solid #f3f4f6;
+  padding-top: 10px;
+}
+
+dt {
+  color: #6b7280;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.check-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 10px;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 650;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: minmax(150px, 1.35fr) minmax(120px, 1fr) minmax(130px, 1fr) minmax(120px, 0.9fr) minmax(90px, 0.7fr);
@@ -706,7 +757,8 @@ th {
   }
 
   .meta-box,
-  .danger.xl {
+  .danger.xl,
+  .language-select {
     width: 100%;
     min-width: 0;
   }
