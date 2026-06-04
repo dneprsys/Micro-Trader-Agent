@@ -1,0 +1,38 @@
+# Зависимости
+node_modules/
+node_modules.zip
+yarn.lock
+
+# Сборка фронтенда
+dist/
+
+# Переменные окружения
+.env
+.env.local
+.env.*.local
+
+# Логи
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Бэктест данные
+backtest-data/
+*.csv
+
+# Временные файлы
+tmp/
+temp/
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+.DS_Store

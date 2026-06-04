@@ -1,0 +1,68 @@
+{
+  "name": "intraday-micro-trader",
+  "version": "1.0.0",
+  "description": "AI-powered intraday micro-trading agent for Binance Futures & MetaTrader 5",
+  "main": "src/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.js",
+    "start:binance": "node src/scripts/start.js binance",
+    "start:mt5": "node src/scripts/start.js mt5",
+    "backtest": "node src/backtest/runBacktest.js",
+    "backtest:all": "node src/backtest/compareStrategies.js",
+    "mt5:preflight": "node src/scripts/mt5Preflight.js",
+    "mt5:mock-bridge": "node src/scripts/mt5MockBridge.js",
+    "mt5:python-bridge": "python src/scripts/mt5PythonBridge.py",
+    "server": "node src/server/api.js",
+    "web": "vite --host 127.0.0.1",
+    "app": "concurrently \"npm run server\" \"npm run web\"",
+    "build:web": "vite build",
+    "check": "node src/scripts/checkSyntax.js",
+    "test": "npm run check && npm run build:web",
+    "windows": "START_MICRO_TRADER.cmd",
+    "dev": "node src/scripts/start.js binance dry",
+    "logs": "node src/scripts/logs.js"
+  },
+  "keywords": [
+    "trading",
+    "scalping",
+    "intraday",
+    "binance",
+    "metatrader5",
+    "micro-trading",
+    "risk-management",
+    "technical-analysis"
+  ],
+  "author": "Serhii",
+  "license": "MIT",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.0.2",
+    "axios": "^1.6.2",
+    "ccxt": "^4.0.56",
+    "concurrently": "^10.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.3.1",
+    "express": "^5.2.1",
+    "lucide-react": "^1.17.0",
+    "node-schedule": "^2.1.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "recharts": "^3.8.1",
+    "technicalindicators": "^3.1.0",
+    "vite": "^8.0.16",
+    "winston": "^3.11.0",
+    "zeromq": "^6.0.0-beta.19"
+  },
+  "devDependencies": {
+    "@rolldown/binding-win32-x64-msvc": "^1.1.0",
+    "lightningcss-win32-x64-msvc": "^1.32.0",
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dneprsys/Micro-Trader-Agent.git"
+  }
+}
